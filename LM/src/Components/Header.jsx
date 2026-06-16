@@ -1,10 +1,10 @@
-import React from 'react'
+
 import "./Header.css"
 
 export default function Header() {
   return (
     <div id="header">
-        <div>Logo</div>
+        <div>📚 Library</div>
         <div id='navBtnContainer'>
             <div>Contact us</div>
             <div>About us</div>
