@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useContext } from "react";
+import { userContext } from "../App";
+
 
 export default function Login() {
 
    let width=window.innerWidth
    let height=window.innerHeight
 
+let {UserLogin,crediantials,setCrediantials}=useContext(userContext)
   return (
     <>
       <div id="LoginContainer">
@@ -12,8 +15,8 @@ export default function Login() {
           <div id="LoginLeft"  style={{width:width<700?"100%":"50%"}} >
             <h1>Login</h1>
             <label id="inputContainer">
-              <input type="text" placeholder="Enter username.." />
-              <input type="password" placeholder="Enter password.." />
+              <input type="text" placeholder="Enter username.." onChange={(e)=>{setCrediantials({...crediantials,userName:e.target.value})}} value={crediantials.userName}/>
+              <input type="password" placeholder="Enter password.." onChange={(e)=>{setCrediantials({...crediantials,Password:e.target.value})}} value={crediantials.Password} />
             </label>
             <div id="ForgetContainer">
               <div id="checkBoxContainer">
@@ -26,7 +29,7 @@ export default function Login() {
             </div>
 
             <div id="btnContainer">
-              <button id="LoginButton">Login</button>
+              <button id="LoginButton" onClick={UserLogin}>Login</button>
             </div>
 
             <div id="SignupText">

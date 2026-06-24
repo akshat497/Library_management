@@ -10,5 +10,7 @@
     color: aliceblue;
     align-items: center;
     font-size: large;
+    display: flex;
+    z-index: 0;
 }
 
