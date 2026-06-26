@@ -1,20 +1,27 @@
 import Login from "./Pages/Login";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import Users from "./utils/users";
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import Home from "./Components/Home/Home";
+import Profile from "./Components/profile/Profile";
+import Books from "./Components/Books/Books";
+import AllBooks from "./utils/books.json"
 export const userContext = createContext();
 
 export function App() {
-   let navigate=useNavigate()
+  let navigate = useNavigate();
   const [crediantials, setCrediantials] = useState({
     userName: "",
     Password: "",
   });
   let count = 0;
- 
+
+  useEffect(()=>{
+    localStorage.setItem("books",JSON.stringify(AllBooks))
+  },[])
+
   function UserLogin() {
     try {
       const user = Users.find(function (user) {
@@ -29,7 +36,13 @@ export function App() {
       });
 
       if (user) {
-        navigate("/home",{state:user})
+        let obj={
+          ...user,
+          borrowed:[]
+
+        }
+        localStorage.setItem("user",JSON.stringify(obj))
+        navigate("/home");
       } else {
         alert("No user found");
       }
@@ -42,15 +55,14 @@ export function App() {
       <userContext.Provider
         value={{ UserLogin, crediantials, setCrediantials }}
       >
-     
-          <Header />
-          <Routes>
-            <Route path="/home" element={<Home />} />
-            <Route path="" element={<Login />} />
-            <Route path="" element={<Footer />}/>
-          </Routes>
-          
-     
+      <Header />
+        <Routes>
+        
+          <Route path="/" element={<Login />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/profile" element={<Profile />} />
+             <Route path="/books" element={<Books />} />
+        </Routes>
       </userContext.Provider>
     </>
   );

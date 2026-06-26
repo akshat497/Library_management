@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom"
 import "./Header.css"
 
 export default function Header() {
@@ -11,7 +12,7 @@ export default function Header() {
             <div>Home</div>
         </div>
         <div id='LoginBtnContainer'>
-            <div>Login</div>
+          =<div>Login</div>
             <div>Signup</div>
         </div>
     </div>

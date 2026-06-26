@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import { userContext } from "../App";
+import Footer from "../Components/Footer";
 
 
 export default function Login() {
@@ -43,6 +44,7 @@ let {UserLogin,crediantials,setCrediantials}=useContext(userContext)
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 }

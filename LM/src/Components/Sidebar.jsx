@@ -1,5 +1,5 @@
 import React from "react";
-
+import { Link, NavLink } from "react-router-dom";
 
 export default function Sidebar() {
   return (
@@ -10,20 +10,25 @@ export default function Sidebar() {
 
       <nav>
         <ul className="menu">
-          <li className="active">
+          <Link to="/home">
+          <li className="">
             <span>🏠</span>
             Home
           </li>
+          </Link>
 
           <li>
-            <span>👤</span>
-            Profile
+            <Link to="/profile">
+              <span>👤</span>
+              Profile
+            </Link>
           </li>
-
+   <Link to="/books">
           <li>
             <span>📚</span>
-            Courses
+            Books
           </li>
+          </Link>
 
           <li>
             <span>📊</span>
